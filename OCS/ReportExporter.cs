@@ -196,7 +196,9 @@ namespace OCS
                 wv.CoreWebView2.NavigateToString(html);
                 await Task.WhenAny(navDone.Task, Task.Delay(5000));
 
-                await wv.CoreWebView2.PrintToPdfAsync(pdfPath);
+                var printed = await wv.CoreWebView2.PrintToPdfAsync(pdfPath);
+                if (!printed)
+                    throw new InvalidOperationException($"WebView2 could not write the PDF to {pdfPath}");
             }
             finally
             {

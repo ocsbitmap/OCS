@@ -1,4 +1,50 @@
 using libplctag;
+using libplctag.DataTypes;
+
+/*
+_partCountTag = new Tag<DintPlcMapper, int>()
+{
+    Name = "PartCount",
+    Gateway = "192.168.250.1",
+    Path = "1,0",
+    PlcType = PlcType.Omron,
+    Protocol = Protocol.ab_eip,
+    Timeout = TimeSpan.FromSeconds(2)
+};
+private async void timer1_Tick(object sender, EventArgs e)
+{
+    if (_isBusy) return;
+    _isBusy = true;
+
+    try
+    {
+        // Read asynchronously so the Windows Forms UI never freezes
+        await _partCountTag.ReadAsync();
+        label1.Text = $"Part Count: {_partCountTag.Value}";
+    }
+    catch (Exception ex)
+    {
+        label1.Text = $"PLC Offline / Error: {ex.Message}";
+    }
+    finally
+    {
+        _isBusy = false;
+    }
+}
+private async void button1_Click(object sender, EventArgs e)
+{
+    try
+    {
+        _targetCountTag.Value = 500;
+        await _targetCountTag.WriteAsync();
+        MessageBox.Show("Successfully wrote 500 to TargetCount!");
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show($"Write failed: {ex.Message}");
+    }
+}
+*/
 
 namespace OCS
 {
@@ -12,7 +58,7 @@ namespace OCS
     {
         // ---- Connection controls ----
         private readonly TextBox txtGateway = new() { Text = "192.168.250.1", Width = 140 };
-        private readonly TextBox txtPath = new() { Text = "1,0", Width = 60 };
+        private readonly TextBox txtPath = new() { Text = "18,192.168.250.1", Width = 110 };
         private readonly NumericUpDown nudTimeout = new() { Minimum = 1, Maximum = 30, Value = 2, Width = 55 };
         private readonly Button btnConnect = new() { Text = "Connect / Reconnect", AutoSize = true };
         private readonly Button btnDisconnect = new() { Text = "Disconnect", AutoSize = true, Enabled = false };
@@ -206,6 +252,7 @@ namespace OCS
                     try
                     {
                         await tag.InitializeAsync();
+                        _tags.Add(tag);
                         SetCell(row, colStatus, "OK");
                         ok++;
                     }

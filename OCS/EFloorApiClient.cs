@@ -23,7 +23,11 @@ namespace OCS
             : $"HTTP {StatusCode} {StatusText}";
 
         /// <summary>The operator-readable "message" field that every error body carries.</summary>
-        public string? Message => Json?["message"]?.GetValue<string>();
+        public string? Message =>
+            Json is JsonObject o && o.TryGetPropertyValue("message", out var m)
+            && m != null && m.GetValueKind() == JsonValueKind.String
+                ? m.GetValue<string>()
+                : null;
 
         public static ApiResult NetworkError(string message) =>
             new() { StatusCode = 0, StatusText = "Network error", TransportError = message };
