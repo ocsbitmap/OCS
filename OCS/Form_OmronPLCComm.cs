@@ -21,6 +21,7 @@ namespace OCS
         // ---- Action controls ----
         private readonly Button btnReadAll = new() { Text = "Read All", AutoSize = true };
         private readonly Button btnWriteAll = new() { Text = "Write All", AutoSize = true };
+        private readonly Button btnExport = new() { Text = "Export Report...", AutoSize = true };
         private readonly CheckBox chkPoll = new() { Text = "Auto-poll every", AutoSize = true };
         private readonly NumericUpDown nudInterval = new() { Minimum = 100, Maximum = 60000, Increment = 100, Value = 500, Width = 70 };
         private readonly Label lblMs = new() { Text = "ms", AutoSize = true };
@@ -97,7 +98,7 @@ namespace OCS
 
             // Action bar between grid and log
             var pnlActions = new FlowLayoutPanel { Dock = DockStyle.Bottom, Padding = new Padding(8, 4, 8, 4), AutoSize = true };
-            pnlActions.Controls.AddRange(new Control[] { btnReadAll, btnWriteAll, chkPoll, nudInterval, lblMs });
+            pnlActions.Controls.AddRange(new Control[] { btnReadAll, btnWriteAll, btnExport, chkPoll, nudInterval, lblMs });
 
             // Fill order matters: Fill control must be added last
             Controls.Add(dgv);
@@ -114,6 +115,7 @@ namespace OCS
             btnDisconnect.Click += (_, _) => Disconnect();
             btnReadAll.Click += async (_, _) => await ReadAllAsync(fromPoll: false);
             btnWriteAll.Click += async (_, _) => await WriteAllAsync();
+            btnExport.Click += (_, _) => ExportReport();
 
             chkPoll.CheckedChanged += (_, _) =>
             {
@@ -358,6 +360,50 @@ namespace OCS
                 default: // DINT
                     tag.SetInt32(0, int.Parse(raw));
                     break;
+            }
+        }
+
+        // ---- Report export -----------------------------------------------------
+
+        /// <summary>Exports the current tag grid to CSV, XLSX, DOCX and PDF in a chosen folder.</summary>
+        private async void ExportReport()
+        {
+            using var dlg = new FolderBrowserDialog { Description = "Choose a folder for the report files" };
+            if (dlg.ShowDialog(this) != DialogResult.OK) return;
+
+            var stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            var stem = Path.Combine(dlg.SelectedPath, $"PLCReport_{stamp}");
+            var headers = new[] { "Tag Name", "Type", "Access", "Read Value", "Write Value", "Status" };
+            var rows = DataRows()
+                .Select(r => new object?[]
+                {
+                    Convert.ToString(r.Cells[colTagName.Name].Value),
+                    Convert.ToString(r.Cells[colType.Name].Value),
+                    Convert.ToString(r.Cells[colAccess.Name].Value),
+                    Convert.ToString(r.Cells[colRead.Name].Value),
+                    Convert.ToString(r.Cells[colWrite.Name].Value),
+                    Convert.ToString(r.Cells[colStatus.Name].Value),
+                })
+                .ToList();
+
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                await ReportExporter.ExportAll(stem + ".csv", stem + ".xlsx", stem + ".docx", stem + ".pdf",
+                                               "Omron PLC Tag Report", headers, rows);
+                Log($"Report exported: {stem}.csv/.xlsx/.docx/.pdf");
+                MessageBox.Show(this, $"Report exported to:\n{dlg.SelectedPath}", "Export Report",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                Log($"Report export failed: {ex.Message}");
+                MessageBox.Show(this, $"Export failed: {ex.Message}", "Export Report",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
             }
         }
 
