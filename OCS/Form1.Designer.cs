@@ -32,6 +32,7 @@
             timer1 = new System.Windows.Forms.Timer(components);
             label1 = new Label();
             button1 = new Button();
+            btnApiTest = new Button();
             SuspendLayout();
             // 
             // timer1
@@ -59,16 +60,26 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
+            // btnApiTest
+            // 
+            btnApiTest.Location = new Point(12, 120);
+            btnApiTest.Name = "btnApiTest";
+            btnApiTest.Size = new Size(140, 30);
+            btnApiTest.TabIndex = 2;
+            btnApiTest.Text = "eFloor API Test";
+            btnApiTest.UseVisualStyleBackColor = true;
+            btnApiTest.Click += btnApiTest_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnApiTest);
             Controls.Add(button1);
             Controls.Add(label1);
             Name = "Form1";
             Text = "Form1";
-            Load += button1_Click;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -78,5 +89,6 @@
         private System.Windows.Forms.Timer timer1;
         private Label label1;
         private Button button1;
+        private Button btnApiTest;
     }
 }
