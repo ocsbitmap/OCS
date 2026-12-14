@@ -98,5 +98,11 @@ namespace OCS
 
         }
 
+        // Opens the eFloor Online Cartoning API test screen
+        private void btnApiTest_Click(object sender, EventArgs e)
+        {
+            new CartoningTestForm().Show(this);
+        }
+
     }
 }
