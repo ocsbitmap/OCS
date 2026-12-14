@@ -22,6 +22,13 @@ namespace OCS
             txtBaseUrl.Text = "http://NGC-APPUAT06-V/OnlineCartoningAPI"; // UAT, to be confirmed by Hartalega IT
             RefreshReqTime();
             chkAutoTime.CheckedChanged += (_, _) => RefreshReqTime();
+
+            // Embed the Omron PLC comm test screen as an extra tab
+            var plcTab = new TabPage("Omron PLC");
+            var plcForm = new Form_OmronPLCComm { TopLevel = false, Dock = DockStyle.Fill };
+            plcTab.Controls.Add(plcForm);
+            plcForm.Show();
+            tabMain.TabPages.Add(plcTab);
         }
 
         // ---- Client ----------------------------------------------------------
