@@ -25,7 +25,12 @@ namespace OCS
 
             // Embed the Omron PLC comm test screen as an extra tab
             var plcTab = new TabPage("Omron PLC");
-            var plcForm = new Form_OmronPLCComm { TopLevel = false, Dock = DockStyle.Fill };
+            var plcForm = new Form_OmronPLCComm
+            {
+                TopLevel = false,
+                FormBorderStyle = FormBorderStyle.None,
+                Dock = DockStyle.Fill
+            };
             plcTab.Controls.Add(plcForm);
             plcForm.Show();
             tabMain.TabPages.Add(plcTab);
