@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="32.8.0">
+  <diagram id="ctf-layout" name="CartoningTestForm Layout">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="CartoningTestForm — control map &amp; call flow (numbers = API call order)" style="text;html=1;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grpConn" value="grpConnection — Connection / Security token" style="swimlane;startSize=24;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="880" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="txtBaseUrl" value="txtBaseUrl&#10;(API root URL)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpConn">
+          <mxGeometry x="15" y="35" width="150" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="txtClientId" value="txtClientId" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpConn">
+          <mxGeometry x="180" y="35" width="100" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="txtSecret" value="txtClientSecret&#10;(masked)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpConn">
+          <mxGeometry x="295" y="35" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="btnToken" value="1. Get Token&#10;btnGetToken_Click" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="grpConn">
+          <mxGeometry x="440" y="35" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="btnPing" value="Ping&#10;btnPing_Click" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="grpConn">
+          <mxGeometry x="585" y="35" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="lblToken" value="lblTokenStatus&#10;(token OK / expired)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;dashed=1;" vertex="1" parent="grpConn">
+          <mxGeometry x="690" y="35" width="130" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grpLine" value="grpLineTier — Line / Tier" style="swimlane;startSize=24;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="880" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="txtLine" value="txtLine&#10;(L35)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpLine">
+          <mxGeometry x="15" y="30" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cmbTier" value="cmbTier&#10;LT/LB/RT/RB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpLine">
+          <mxGeometry x="120" y="30" width="100" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="txtReqTime" value="txtReqTime&#10;(requestDateTime)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpLine">
+          <mxGeometry x="235" y="30" width="160" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="chkAuto" value="chkAutoTime — new time per call" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpLine">
+          <mxGeometry x="410" y="30" width="190" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tabs" value="tabMain" style="swimlane;startSize=24;rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="880" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="tabSo" value="tab: SO details" style="swimlane;startSize=22;rounded=0;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="tabs">
+          <mxGeometry x="15" y="35" width="200" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="btnSo" value="2. Get SO details&#10;btnSoDetails_Click&#10;→ GetSoDetailsAsync" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="tabSo">
+          <mxGeometry x="15" y="30" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="txtSoResult" value="txtSoResult&#10;(raw JSON)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;dashed=1;" vertex="1" parent="tabSo">
+          <mxGeometry x="15" y="95" width="170" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="tabCarton" value="tab: Carton label (PPLA)" style="swimlane;startSize=22;rounded=0;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="tabs">
+          <mxGeometry x="230" y="35" width="330" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="btnCarton" value="3. Get carton label&#10;btnCartonLabel_Click&#10;→ GetCartonLabelAsync" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="tabCarton">
+          <mxGeometry x="10" y="30" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="btnRetry" value="Retry same request&#10;btnRetrySame_Click&#10;(same time → 409 safe)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="tabCarton">
+          <mxGeometry x="170" y="30" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="btnSave" value="Save commands to file&#10;btnSaveCommands_Click&#10;→ .dpl printer file" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="tabCarton">
+          <mxGeometry x="170" y="90" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="txtSummary" value="txtCartonSummary&#10;(operator digest)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;dashed=1;" vertex="1" parent="tabCarton">
+          <mxGeometry x="10" y="95" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="txtCartonResult" value="txtCartonResult (raw JSON)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;dashed=1;" vertex="1" parent="tabCarton">
+          <mxGeometry x="10" y="185" width="310" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tabLc" value="tab: Line clearance" style="swimlane;startSize=22;rounded=0;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="tabs">
+          <mxGeometry x="575" y="35" width="290" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="txtLcPo" value="txtLcPo (poNumber)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="tabLc">
+          <mxGeometry x="10" y="30" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="txtLcItem" value="txtLcItem (itemId)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="tabLc">
+          <mxGeometry x="150" y="30" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="numLcLeft" value="numLcLeft&#10;(left-over boxes)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="tabLc">
+          <mxGeometry x="10" y="70" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="btnLc" value="4. Send line clearance&#10;btnLineClearance_Click&#10;→ PostLineClearanceAsync" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="tabLc">
+          <mxGeometry x="150" y="70" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="txtLcResult" value="txtLcResult (raw JSON + nextSalesOrder)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;dashed=1;" vertex="1" parent="tabLc">
+          <mxGeometry x="10" y="140" width="270" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grpLog" value="grpLog — Request / response log" style="swimlane;startSize=24;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="880" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="txtLog" value="txtLog — timestamped request/response of every call (Log(), thread-safe)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="grpLog">
+          <mxGeometry x="15" y="30" width="700" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="btnClear" value="Clear&#10;btnClearLog_Click" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="grpLog">
+          <mxGeometry x="730" y="30" width="130" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="plcTab" value="tab: Omron PLC&#10;Form_OmronPLCComm&#10;(embedded, libplctag → PLC,&#10;ReportExporter → CSV/XLSX/DOCX/PDF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="950" y="290" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="EFloorApiClient&#10;token cache · Bearer header&#10;401 → refresh + repeat once&#10;30 s timeout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="60" width="210" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="btnToken" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="btnSo" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="btnCarton" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="btnLc" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="isLastCarton = true&#10;jumps to clearance tab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#d79b00;" edge="1" parent="1" source="tabCarton" target="tabLc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
