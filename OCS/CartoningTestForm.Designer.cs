@@ -54,6 +54,8 @@ namespace OCS
             btnCartonLabel = new Button();
             btnRetrySame = new Button();
             btnSaveCommands = new Button();
+            btnPrintArgox = new Button();
+            lblPrinterStatus = new Label();
             lblCartonSummaryCaption = new Label();
             txtCartonSummary = new TextBox();
             txtCartonResult = new TextBox();
@@ -303,6 +305,8 @@ namespace OCS
             tabCarton.Controls.Add(btnCartonLabel);
             tabCarton.Controls.Add(btnRetrySame);
             tabCarton.Controls.Add(btnSaveCommands);
+            tabCarton.Controls.Add(btnPrintArgox);
+            tabCarton.Controls.Add(lblPrinterStatus);
             tabCarton.Controls.Add(lblCartonSummaryCaption);
             tabCarton.Controls.Add(txtCartonSummary);
             tabCarton.Controls.Add(txtCartonResult);
@@ -342,6 +346,25 @@ namespace OCS
             btnSaveCommands.Text = "Save commands to file";
             btnSaveCommands.UseVisualStyleBackColor = true;
             btnSaveCommands.Click += btnSaveCommands_Click;
+            // 
+            // btnPrintArgox
+            // 
+            btnPrintArgox.Location = new Point(568, 10);
+            btnPrintArgox.Name = "btnPrintArgox";
+            btnPrintArgox.Size = new Size(150, 28);
+            btnPrintArgox.TabIndex = 5;
+            btnPrintArgox.Text = "Print on Argox IX4";
+            btnPrintArgox.UseVisualStyleBackColor = true;
+            btnPrintArgox.Click += btnPrintArgox_Click;
+            // 
+            // lblPrinterStatus
+            // 
+            lblPrinterStatus.AutoSize = true;
+            lblPrinterStatus.ForeColor = SystemColors.GrayText;
+            lblPrinterStatus.Location = new Point(724, 17);
+            lblPrinterStatus.Name = "lblPrinterStatus";
+            lblPrinterStatus.TabIndex = 6;
+            lblPrinterStatus.Text = "\u25cf printer idle";
             // 
             // lblCartonSummaryCaption
             // 
@@ -557,6 +580,8 @@ namespace OCS
         private Button btnCartonLabel;
         private Button btnRetrySame;
         private Button btnSaveCommands;
+        private Button btnPrintArgox;
+        private Label lblPrinterStatus;
         private Label lblCartonSummaryCaption;
         private TextBox txtCartonSummary;
         private TextBox txtCartonResult;

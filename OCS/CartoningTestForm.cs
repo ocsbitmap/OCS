@@ -222,7 +222,7 @@ namespace OCS
             _busy = true;
             UseWaitCursor = true;
             btnGetToken.Enabled = btnPing.Enabled = btnSoDetails.Enabled = btnCartonLabel.Enabled =
-                btnRetrySame.Enabled = btnLineClearance.Enabled = false;
+                btnRetrySame.Enabled = btnLineClearance.Enabled = btnPrintArgox.Enabled = false;
             try
             {
                 await action();
@@ -236,7 +236,7 @@ namespace OCS
                 _busy = false;
                 UseWaitCursor = false;
                 btnGetToken.Enabled = btnPing.Enabled = btnSoDetails.Enabled = btnCartonLabel.Enabled =
-                    btnRetrySame.Enabled = btnLineClearance.Enabled = true;
+                    btnRetrySame.Enabled = btnLineClearance.Enabled = btnPrintArgox.Enabled = true;
             }
         }
 
@@ -309,6 +309,66 @@ namespace OCS
         }
 
         private void btnClearLog_Click(object sender, EventArgs e) => txtLog.Clear();
+
+        // ---- Argox IX4-250 USB printing ----------------------------------------
+
+        private async void btnPrintArgox_Click(object sender, EventArgs e)
+        {
+            if (_lastCarton == null)
+            {
+                MessageBox.Show(this, "Get a carton label first.", "Print on Argox",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var main = CommandLines(_lastCarton["commands"]);
+            if (main.Count == 0)
+            {
+                MessageBox.Show(this, "The last carton-label response has no 'commands' to print.",
+                    "Print on Argox", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            var psi = CommandLines(_lastCarton["psiStickerCommands"]);
+
+            await RunAsync(async () =>
+            {
+                SetPrinterStatus(PrinterState.Busy, "printing...");
+                Log($"Argox: connecting and printing {main.Count} command lines...");
+                var r = await ArgoxPrinter.PrintLabelAsync(main, TimeSpan.FromSeconds(ArgoxPrinter.TimeoutSeconds));
+                Log("Argox: " + r.Message);
+
+                // PSI sticker (if this was a PSI carton) goes as a second job.
+                if (r.Success && psi.Count > 0)
+                {
+                    Log($"Argox: printing PSI sticker ({psi.Count} command lines)...");
+                    var rp = await ArgoxPrinter.PrintLabelAsync(psi, TimeSpan.FromSeconds(ArgoxPrinter.TimeoutSeconds));
+                    Log("Argox: " + rp.Message);
+                    r = rp;
+                }
+
+                SetPrinterStatus(r.Success ? PrinterState.Ok : PrinterState.Fail,
+                    r.Success ? "printed OK" : "printer FAIL");
+            });
+        }
+
+        private static List<string> CommandLines(JsonNode? node)
+            => node is JsonArray arr
+                ? arr.Select(c => c?.GetValue<string>() ?? "").Where(s => s.Length > 0).ToList()
+                : new List<string>();
+
+        private enum PrinterState { Idle, Busy, Ok, Fail }
+
+        private void SetPrinterStatus(PrinterState state, string text)
+        {
+            lblPrinterStatus.ForeColor = state switch
+            {
+                PrinterState.Busy => Color.DarkOrange,
+                PrinterState.Ok => Color.ForestGreen,
+                PrinterState.Fail => Color.Firebrick,
+                _ => SystemColors.GrayText,
+            };
+            lblPrinterStatus.Text = "\u25cf " + text;   // filled circle = Boolean indicator
+        }
 
         private void Log(string message)
         {

@@ -11,6 +11,7 @@ It exercises the four API calls a cartoning line makes, shows raw JSON responses
 | `CartoningTestForm.cs` | All button handlers and UI logic |
 | `CartoningTestForm.Designer.cs` | Control layout (names below match this file) |
 | `EFloorApiClient.cs` | HTTP client: token handling, the 4 endpoints, retries |
+| `ArgoxPrinter.cs` | Raw USB printing to the Argox IX4-250 via the Windows spooler (15 s timeout) |
 | `Form_OmronPLCComm.cs` | Embedded as the 4th tab ("Omron PLC") — see its own comments |
 
 **Call sequence the form is built around**
@@ -60,6 +61,8 @@ It exercises the four API calls a cartoning line makes, shows raw JSON responses
 | **`3. Get carton label`** | button | `btnCartonLabel_Click` → `RequestCartonLabel()` → `GetCartonLabelAsync()` | GET `/OnlineCartoning/carton-label` — **one call = one carton printed**. Returns SO data, serial/lot/batch numbers, label counts and the Datamax DPL printer commands. |
 | **`Retry same request`** | button | `btnRetrySame_Click` | Repeats the **last** carton-label call with the *same* line/tier/requestDateTime. Per the guide: if the first call actually went through but the answer was lost, the retry returns **409 with the same carton** instead of issuing a second one. |
 | **`Save commands to file`** | button | `btnSaveCommands_Click` | Saves the last response's `commands` to a `.dpl` file (and `psiStickerCommands` to `*_psi.dpl` if present) — feed these to the label printer. |
+| **`Print on Argox IX4`** | button | `btnPrintArgox_Click` → `ArgoxPrinter.PrintLabelAsync()` | Sends the last carton's `commands` (PPLA/DPL) as a RAW job to the Argox IX4-250 print queue over USB: connect (OpenPrinter) → print (WritePrinter) → wait until the job leaves the queue → disconnect (ClosePrinter). **15 s timeout**: if the printer is offline/USB unplugged the job stays stuck in the queue and the call fails with a timeout message. A PSI sticker (`psiStickerCommands`) prints as a second job. |
+| `● printer idle` | indicator | `SetPrinterStatus()` | Boolean status dot next to the button: **gray** idle · **orange** printing · **green** printed OK · **red** fail/timeout. |
 | `txtCartonSummary` | Summary | `BuildCartonSummary()` | Operator-friendly digest: SO, item, cartonNo/last, remaining cartons, isLastCarton, lot/serial/batch, capacities, dates, command counts. |
 | `txtCartonResult` | big JSON box | `ShowResult()` | Full raw JSON of the carton-label response. |
 
