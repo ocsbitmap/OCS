@@ -316,8 +316,22 @@ namespace OCS
         {
             if (_lastCarton == null)
             {
-                MessageBox.Show(this, "Get a carton label first.", "Print on Argox",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // No API label loaded (e.g. testing the printer before the API): allow a built-in test label.
+                var ask = MessageBox.Show(this,
+                    "No carton label loaded yet.\n\nPrint a built-in test label instead?",
+                    "Print on Argox", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (ask != DialogResult.Yes) return;
+
+                await RunAsync(async () =>
+                {
+                    SetPrinterStatus(PrinterState.Busy, "printing...");
+                    Log("Argox: printing built-in test label...");
+                    var r = await ArgoxPrinter.PrintLabelAsync(TestLabel(),
+                        TimeSpan.FromSeconds(ArgoxPrinter.TimeoutSeconds));
+                    Log("Argox: " + r.Message);
+                    SetPrinterStatus(r.Success ? PrinterState.Ok : PrinterState.Fail,
+                        r.Success ? "printed OK" : "printer FAIL");
+                });
                 return;
             }
 
@@ -355,6 +369,18 @@ namespace OCS
             => node is JsonArray arr
                 ? arr.Select(c => c?.GetValue<string>() ?? "").Where(s => s.Length > 0).ToList()
                 : new List<string>();
+
+        /// <summary>Built-in PPLA (ZPL-compatible) test label, used when no carton label is loaded.</summary>
+        private static List<string> TestLabel() => new()
+        {
+            "^XA",
+            "^FO40,30^ADN,36,5^FDOCS PRINTER TEST^FS",
+            "^FO40,80^ADN,24,2^FDArgox iX4-250 via OCS app^FS",
+            $"^FO40,120^ADN,24,2^FD{DateTime.Now:yyyy-MM-dd HH:mm:ss}^FS",
+            "^FO40,160^BQN,2,6^FDMA,OCS-PRINTER-TEST^FS",
+            "^P1",
+            "^XZ",
+        };
 
         private enum PrinterState { Idle, Busy, Ok, Fail }
 
