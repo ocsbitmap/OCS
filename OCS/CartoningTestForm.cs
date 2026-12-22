@@ -19,7 +19,7 @@ namespace OCS
             InitializeComponent();
             cmbTier.Items.AddRange(new object[] { "LT", "LB", "RT", "RB" });
             cmbTier.SelectedItem = "RB";
-            txtBaseUrl.Text = "http://NGC-APPUAT06-V/OnlineCartoningAPI"; // UAT, to be confirmed by Hartalega IT
+            txtBaseUrl.Text = "http://192.168.143.106:8081"; // UAT (NGC-APPUAT06-V), verified 2026-12-22
             RefreshReqTime();
             chkAutoTime.CheckedChanged += (_, _) => RefreshReqTime();
 
