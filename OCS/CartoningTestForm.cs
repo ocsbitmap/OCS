@@ -20,6 +20,8 @@ namespace OCS
             cmbTier.Items.AddRange(new object[] { "LT", "LB", "RT", "RB" });
             cmbTier.SelectedItem = "RB";
             txtBaseUrl.Text = "http://192.168.143.106:8081"; // UAT (NGC-APPUAT06-V), verified 2026-12-22
+            txtClientId.Text = "dev-client";                 // UAT dev account (dev only - not production credentials)
+            txtClientSecret.Text = "dev-secret";
             RefreshReqTime();
             chkAutoTime.CheckedChanged += (_, _) => RefreshReqTime();
 
